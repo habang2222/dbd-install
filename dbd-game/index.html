@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DBD</title>
+  <style>
+    :root {
+      --bg: #0f121a;
+      --panel: rgba(24, 28, 41, 0.88);
+      --accent: #e64f70;
+      --gold: #ffd36a;
+      --text: #f7f4ec;
+      --muted: #aeb7c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(230, 79, 112, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 4%, rgba(255, 211, 106, 0.14), transparent 30%),
+        linear-gradient(135deg, #0b0d13, var(--bg));
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    main {
+      width: min(900px, 92vw);
+      padding: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      background: var(--panel);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4rem, 13vw, 9rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 8px 40px rgba(255, 211, 106, 0.28);
+    }
+
+    .subtitle {
+      margin: 10px auto 28px;
+      color: var(--muted);
+      font-size: 1.18rem;
+      line-height: 1.7;
+      max-width: 620px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f59e0b;
+      box-shadow: 0 0 22px currentColor;
+    }
+
+    .connected .dot { background: #22c55e; }
+    .closed .dot { background: #ef4444; }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--accent);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(230, 79, 112, 0.22);
+    }
+
+    button.secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    #log {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.2);
+      color: var(--muted);
+      text-align: left;
+      white-space: pre-wrap;
+      min-height: 80px;
+      max-height: 180px;
+      overflow: auto;
+      font-family: Consolas, monospace;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DBD</h1>
+    <p class="subtitle">서버에 접속해서 게임 메인 화면을 여는 DBD 클라이언트입니다. 서버 주소는 설치할 때 입력한 값으로 자동 연결됩니다.</p>
+    <div id="status" class="status">
+      <span class="dot"></span>
+      <span id="statusText">connecting...</span>
+    </div>
+    <div class="actions">
+      <button id="play">Play</button>
+      <button id="ping" class="secondary">Connection Test</button>
+    </div>
+    <div id="log"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
